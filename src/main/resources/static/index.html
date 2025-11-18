@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server-Sent Events</title>
+</head>
+<body>
+    <h1>Test - Timer</h1>
+    <button onclick="callNotify()">Connect</button>
+    <h2 id="lblStatus"></h2>
+    <p id="lblNotifyTime"></p>
+</body>
+<script>
+    function callNotify() {
+        const source = new EventSource("http://localhost:8080/notify/time")
+        source.onopen = function(){
+            console.log("Open")
+            document.getElementById("lblStatus").innerHTML = "Open connection"
+        }
+
+        source.onmessage = function(event){
+            console.log("Receiving message "+event.data)
+            document.getElementById("lblNotifyTime").innerHTML = event.data
+        }
+
+    }
+</script>
+</html>
